@@ -1,5 +1,5 @@
 -- ==========================================
--- Neovim 0.11+ 原生 LSP 与 Go 配置
+-- Neovim 0.11+ Native LSP & Go Configuration
 -- ==========================================
 vim.lsp.config('gopls', {
   settings = {
@@ -14,23 +14,23 @@ vim.lsp.config('gopls', {
 })
 vim.lsp.enable('gopls')
 
--- LSP 挂载时的快捷键绑定
+-- Keymaps when LSP attaches to a buffer
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local map = function(keys, func, desc)
       vim.keymap.set("n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
     end
-    map("gd", vim.lsp.buf.definition, "跳转到定义")
-    map("gr", vim.lsp.buf.references, "查看所有引用")
-    map("gI", vim.lsp.buf.implementation, "跳转到实现")
-    map("K", vim.lsp.buf.hover, "悬停文档")
-    map("<leader>rn", vim.lsp.buf.rename, "重命名符号")
-    map("<leader>ca", vim.lsp.buf.code_action, "代码操作 (Code Action)")
-    map("<leader>d", vim.diagnostic.open_float, "查看当前行报错详情")
+    map("gd", vim.lsp.buf.definition, "Go to definition")
+    map("gr", vim.lsp.buf.references, "View all references")
+    map("gI", vim.lsp.buf.implementation, "Go to implementation")
+    map("K", vim.lsp.buf.hover, "Hover documentation")
+    map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+    map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
+    map("<leader>d", vim.diagnostic.open_float, "View line diagnostic details")
   end,
 })
 
--- 保存时自动整理 import 并格式化代码
+-- Auto-organize imports and format code on save
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*.go",
   callback = function(args)

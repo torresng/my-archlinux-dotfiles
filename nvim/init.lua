@@ -1,32 +1,32 @@
 -- ==========================================
--- 1. 基础编辑器设置
+-- Basic Editor Settings
 -- ==========================================
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 local opt = vim.opt
-opt.number = true             -- 显示行号
-opt.relativenumber = true     -- 相对行号（方便跳转）
-opt.mouse = "a"               -- 启用鼠标
-opt.clipboard = "unnamedplus" -- 与系统剪贴板同步
-opt.ignorecase = true         -- 搜索忽略大小写
-opt.smartcase = true          -- 包含大写时区分大小写
-opt.signcolumn = "yes"        -- 始终显示左侧符号列（防抖动）
-opt.updatetime = 250          -- 加快响应速度
-opt.splitright = true         -- 垂直分屏在右侧打开
-opt.splitbelow = true         -- 水平分屏在下方打开
-opt.termguicolors = true      -- 真彩色支持
-opt.expandtab = true          -- 空格替代 Tab
-opt.shiftwidth = 4            -- 默认缩进 4 空格
+opt.number = true             -- Show line numbers
+opt.relativenumber = true     -- Relative line numbers (for easy jumping)
+opt.mouse = "a"               -- Enable mouse support
+opt.clipboard = "unnamedplus" -- Sync with system clipboard
+opt.ignorecase = true         -- Case-insensitive search
+opt.smartcase = true          -- Case-sensitive when uppercase is included
+opt.signcolumn = "yes"        -- Always show sign column (prevents layout shifting)
+opt.updatetime = 250          -- Faster completion/update response time
+opt.splitright = true         -- Open vertical splits to the right
+opt.splitbelow = true         -- Open horizontal splits below
+opt.termguicolors = true      -- Enable 24-bit RGB colors
+opt.expandtab = true          -- Use spaces instead of tabs
+opt.shiftwidth = 4            -- Default indentation of 4 spaces
 opt.tabstop = 4
 
--- 基础快捷键
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "清除搜索高亮" })
-vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "停用 multicursor 切换" })
+-- Basic Keymaps
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
+vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "Disable Ex mode / multicursor toggle" })
 
-vim.pack.add{
-  { src = 'https://github.com/neovim/nvim-lspconfig' },
-}
+--vim.pack.add{
+--  { src = 'https://github.com/neovim/nvim-lspconfig' },
+--}
 
-require("config/golang")
 require("config/lazy")
+require("config/golang")
