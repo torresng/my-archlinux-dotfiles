@@ -288,7 +288,8 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- Application --
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("kitty --class btop btop"), { description = "Open btop" })
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("chromium --disable-gpu --ozone-platform-hint=auto"), { description = "Open Chromium" })
+-- hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("chromium --disable-gpu --ozone-platform-hint=auto"), { description = "Open Chromium" })
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("firefox"), { description = "Open Chromium" })
 hl.bind(mainMod .. " + SHIFT + ALT + G", hl.dsp.exec_cmd("wechat"), { description = "Open WeChat" })
 
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
@@ -333,7 +334,7 @@ end
 -- Example special workspace (scratchpad)
 -- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 -- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
-local pads = { S = "magic", M = "media", N = "notes" }
+local pads = { S = "magic", M = "media", N = "notes", G = "chat" }
 for key, label in pairs(pads) do
   hl.bind("SUPER + " .. key, hl.dsp.workspace.toggle_special(label))
   hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = "special:" .. label, follow = false }))
