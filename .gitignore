@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!hypr
+!nvim
+nvim/*
+!nvim/lazy/
+!nvim/lazy-lock.json
+!waybar

@@ -288,7 +288,7 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- Application --
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("kitty --class btop btop"), { description = "Open btop" })
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("chromium --disable-gpu"), { description = "Open Chromium" })
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("chromium --disable-gpu --ozone-platform-hint=auto"), { description = "Open Chromium" })
 hl.bind(mainMod .. " + SHIFT + ALT + G", hl.dsp.exec_cmd("wechat"), { description = "Open WeChat" })
 
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
@@ -304,7 +304,7 @@ hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock s
 -- hl.bind(mainMod .. " + V", function() sendCtrlKey("v") end, { description = "Paste (Ctrl+V)" })
 
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+-- hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -313,8 +313,6 @@ hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-
-
 
 
 -- Move focus with mainMod + arrow keys
@@ -333,8 +331,14 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+-- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
+local pads = { S = "magic", M = "media", N = "notes" }
+for key, label in pairs(pads) do
+  hl.bind("SUPER + " .. key, hl.dsp.workspace.toggle_special(label))
+  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = "special:" .. label, follow = false }))
+end
+
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -449,3 +453,26 @@ for i = 1, 4 do
     })
 end
 
+hl.window_rule({
+    name  = "bluetooth-floating",
+    match = { class = "^(blueman-manager|blueman-adapters)$" },
+    float  = true,
+    center = true,
+    size   = { "800", "600" },
+})
+
+hl.window_rule({
+    name  = "nmtui-floating",
+    match = { class = "^nmtui$" },
+    float  = true,
+    center = true,
+    size   = { "900", "600" },
+})
+
+hl.window_rule({
+    name  = "nm-connection-editor-floating",
+    match = { class = "^nm-connection-editor$" },
+    float  = true,
+    center = true,
+    size   = { "800", "600" },
+})

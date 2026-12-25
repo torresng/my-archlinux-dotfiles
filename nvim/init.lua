@@ -30,3 +30,7 @@ vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "Disable Ex mode / multicurs
 
 require("config/lazy")
 require("config/golang")
+require("config/markdown-preview")
+
+-- Path to the directory for markdown-preview.nvim images, relative to the current directory (empty uses the plugin default).
+vim.g.mkdp_images_path = ""

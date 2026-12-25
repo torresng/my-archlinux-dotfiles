@@ -189,7 +189,7 @@
         "menu-file": "~/.config/waybar/context/network.xml",
         "menu-actions": {
             "action-1": "~/.local/bin/toggle_rofi ~/.config/rofi/bin/wifi &",
-            "action-2": "kitty -e nmtui",
+            "action-2": "kitty --class nmtui -e nmtui",
             "action-3": "nm-connection-editor"
   		}
     },
