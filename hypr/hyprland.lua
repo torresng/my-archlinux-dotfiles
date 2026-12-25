@@ -54,6 +54,8 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("mako")
   hl.exec_cmd("swww-daemon")
   hl.exec_cmd("fcitx5 -d --replace")
+  hl.exec_cmd("elephant")
+  hl.exec_cmd("walker --gapplication-service")
   --hl.exec_cmd(terminal)
   --hl.exec_cmd("nm-applet")
   --hl.exec_cmd("waybar & hyprpaper & firefox")
@@ -337,7 +339,7 @@ end
 local pads = { S = "magic", M = "media", N = "notes", G = "chat" }
 for key, label in pairs(pads) do
   hl.bind("SUPER + " .. key, hl.dsp.workspace.toggle_special(label))
-  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = "special:" .. label, follow = false }))
+  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = "special:" .. label, follow = true }))
 end
 
 
@@ -399,6 +401,10 @@ local suppressMaximizeRule = hl.window_rule({
     suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
+
+
+-- Walker
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("walker"))
 
 hl.window_rule({
     -- Fix some dragging issues with XWayland
