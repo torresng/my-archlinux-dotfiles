@@ -306,6 +306,9 @@ hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock s
 -- hl.bind(mainMod .. " + C", function() sendCtrlKey("c") end, { description = "Copy (Ctrl+C)" })
 -- hl.bind(mainMod .. " + V", function() sendCtrlKey("v") end, { description = "Paste (Ctrl+V)" })
 
+-- hl.bind(mainMod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "C" }), { description = "Copy" })
+-- hl.bind(mainMod .. " + V", hl.dsp.send_shortcut({ mods = "CTRL", key = "V" }), { description = "Paste" })
+
 -- closeWindowBind:set_enabled(false)
 -- hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -356,6 +359,8 @@ hl.bind(mainMod .. " + code:20", hl.dsp.window.resize({ x = -40, y = 0, relative
 hl.bind(mainMod .. " + code:21", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + SHIFT + code:20", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + SHIFT + code:21", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + ALT + code:20", hl.dsp.window.resize({ x = -40, y = -40, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + ALT + code:21", hl.dsp.window.resize({ x = 40, y = 40, relative = true }), { repeating = true })
 
 
 -- 綁定 SUPER + SHIFT + H/J/K/L 交換平鋪視窗位置
