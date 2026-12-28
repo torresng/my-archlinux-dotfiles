@@ -6,6 +6,3 @@
 !kitty/
 !xremap/
 !waybar/
-nvim/*
-!nvim/lazy/
-!nvim/lazy-lock.json
