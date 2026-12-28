@@ -7,3 +7,4 @@ nvim/*
 !nvim/lazy/
 !nvim/lazy-lock.json
 !waybar
+!xremap

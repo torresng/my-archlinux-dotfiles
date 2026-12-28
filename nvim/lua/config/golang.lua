@@ -6,9 +6,14 @@ vim.lsp.config('gopls', {
     gopls = {
       analyses = {
         unusedparams = true,
+        ST1000 = false, -- package comment
+        ST1020 = false, -- exported function/method comment
+        ST1021 = false, -- exported type comment
+        ST1022 = false, -- exported var/const comment
       },
       staticcheck = true,
       gofumpt = true,
+      usePlaceholders = true,
     },
   },
 })
