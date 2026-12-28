@@ -56,7 +56,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("fcitx5 -d --replace")
   hl.exec_cmd("elephant")
   hl.exec_cmd("walker --gapplication-service")
-  hl.exec_cmd("xremap --watch " .. os.getenv("HOME") .. "/.config/xremap/config.yml")
   --hl.exec_cmd(terminal)
   --hl.exec_cmd("nm-applet")
   --hl.exec_cmd("waybar & hyprpaper & firefox")
@@ -296,6 +295,20 @@ hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("firefox"), { descriptio
 hl.bind(mainMod .. " + SHIFT + ALT + G", hl.dsp.exec_cmd("wechat"), { description = "Open WeChat" })
 
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
+
+local function sendCopyPaste(key)
+    local win = hl.get_active_window()
+    if win and win.class == "kitty" then
+        hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = key}))
+    else
+        hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = key }))
+    end
+end
+
+hl.bind(mainMod .. " + C", function() sendCopyPaste("c") end, {
+description = "Copy" })
+hl.bind(mainMod .. " + V", function() sendCopyPaste("v") end, {
+description = "Paste" })
 
 -- SUPER + C / SUPER + V -> 對目前視窗送出 Ctrl+C / Ctrl+V
 -- local function sendCtrlKey(key)
