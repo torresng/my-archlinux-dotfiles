@@ -1,10 +1,11 @@
-*
+/*
 !.gitignore
 !README.md
-!hypr
-!nvim
+!hypr/
+!nvim/
+!kitty/
+!xremap/
+!waybar/
 nvim/*
 !nvim/lazy/
 !nvim/lazy-lock.json
-!waybar
-!xremap
