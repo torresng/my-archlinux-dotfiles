@@ -309,6 +309,12 @@ hl.bind(mainMod .. " + C", function() sendCopyPaste("c") end, {
 description = "Copy" })
 hl.bind(mainMod .. " + V", function() sendCopyPaste("v") end, {
 description = "Paste" })
+hl.bind(mainMod .. " + A", function()
+    local win = hl.get_active_window()
+    if not (win and win.class == "kitty") then
+        hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "a" }))
+    end
+end, { description = "Select All" })
 
 -- SUPER + C / SUPER + V -> 對目前視窗送出 Ctrl+C / Ctrl+V
 -- local function sendCtrlKey(key)
