@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "lazygit.nvim": {
+      "rev": "8557434b285217fd0e284da252638567cebb3240",
+      "src": "https://github.com/kdheepak/lazygit.nvim"
+    },
     "nvim-lspconfig": {
       "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
       "src": "https://github.com/neovim/nvim-lspconfig"

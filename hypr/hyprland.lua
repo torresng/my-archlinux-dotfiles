@@ -508,3 +508,11 @@ hl.window_rule({
     center = true,
     size   = { "800", "600" },
 })
+
+hl.window_rule({
+    name  = "loupe-floating",
+    match = { class = "^org\\.gnome\\.Loupe$" },
+    float  = true,
+    center = true,
+    size   = { "monitor_w * 0.7", "monitor_h * 0.7" },
+})
