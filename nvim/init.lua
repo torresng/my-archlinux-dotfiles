@@ -28,19 +28,5 @@ vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "Disable Ex mode / multicurs
 --  { src = 'https://github.com/neovim/nvim-lspconfig' },
 --}
 
-require("config/lazy")
+require("config/pack")
 require("config/golang")
-require("config/markdown-preview")
-
--- Path to the directory for markdown-preview.nvim images, relative to the current directory (empty uses the plugin default).
-vim.g.mkdp_images_path = ""
-
--- nvim v0.12+
-vim.pack.add({
-    { src = 'https://github.com/kdheepak/lazygit.nvim' },
-}, { load = true })
-
--- you will most likely also need plenary dependency if you are manually managing packages:
--- vim.pack.add({ { src = 'https://github.com/nvim-lua/plenary.nvim'} })
-
-vim.keymap.set('n', '<Leader>g', '<cmd>LazyGit<CR>', { desc = 'Open LazyGit' } )
