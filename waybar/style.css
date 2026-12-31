@@ -59,8 +59,8 @@
 
 #right, 
 #left,
-#right-hidden-top,
-#left-hidden-top,
+#sysmon,
+#sysinfo,
 #clock  {
     padding: 2px 10px;
     border-radius: 15px;
@@ -68,8 +68,8 @@
     border: 1px solid @border;
 }
 
-#right-hidden-top,
-#left-hidden-top {
+#sysmon,
+#sysinfo {
     padding: 0 12px;
 }
 

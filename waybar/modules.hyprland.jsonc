@@ -7,21 +7,11 @@
         ]
     },
 
-    "group/left-hidden" : {
+    "group/sysinfo" : {
         "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 500,
-            "transition-left-to-right": false,
-            "click-to-reveal": true
-        },
         "modules" : [
-            "custom/arrow-right", "battery", "cpu", "load"
+            "power-profiles-daemon", "battery", "cpu", "load"
         ]
-    },
-
-    "group/left-hidden-top" : {
-        "orientation": "horizontal",
-        "modules" : [ "power-profiles-daemon", "group/left-hidden" ]
     },
 
     "group/right" : {
@@ -31,21 +21,11 @@
         ]
     },
 
-    "group/right-hidden" : {
+    "group/sysmon" : {
         "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 500,
-            "transition-left-to-right": true,
-            "click-to-reveal": true
-        },
         "modules" : [
-            "custom/arrow-left", "memory", "temperature"
+            "memory", "temperature", "custom/ctlcenter"
         ]
-    },
-
-    "group/right-hidden-top" : {
-        "orientation": "horizontal",
-        "modules" : [ "group/right-hidden",  "custom/ctlcenter" ]
     },
 
     "hyprland/workspaces": {
@@ -294,18 +274,6 @@
             "action-5": "~/.local/bin/powersafe",
             "action-6": "hyprctl reload"
   		}
-    },
-
-    "custom/arrow-left":  { 
-        "format": "", 
-        "tooltip": false, 
-        "cursor": true
-    },
-    
-    "custom/arrow-right": { 
-        "format": "",  
-        "tooltip": false,
-        "cursor": true
     },
 
     "group/group-volume": {
