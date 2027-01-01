@@ -1,0 +1,25 @@
+[opener]
+# 1) Formatted reading in the terminal (scroll and search supported)
+md_read = [
+  { run = 'CLICOLOR_FORCE=1 glow --style=auto %s | less -R', block = true, for = "unix", desc = "Read with Glow" },
+]
+# 2) Edit with your default editor (make sure EDITOR=nvim or vim is set)
+md_edit = [
+  { run = '${EDITOR:-nvim} %s', block = true, for = "unix", desc = "Edit in Editor" },
+]
+# 3) Hand off to Hyprland / xdg-open default GUI app (e.g. Obsidian, Typora, browser)
+md_gui = [
+  { run = 'firefox %s', orphan = true, for = "unix", desc = "Open Firefox" },
+]
+
+[open]
+prepend_rules = [
+  # The first entry is the default action on Enter; others are selectable with O (capital)
+  { url = "*.{md,markdown}", use = [ "md_edit", "md_gui", "md_read" ] },
+]
+
+[plugin]
+prepend_previewers = [
+  # Render formatted preview in the right pane when the cursor is on a .md file
+  { url = "*.{md,markdown}", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },
+]
