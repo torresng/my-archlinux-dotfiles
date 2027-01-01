@@ -72,6 +72,34 @@ require("tokyonight").setup({
   style = "night",
   transparent = true,
 })
+
+-- tokyonight 的 transparent 只清 Normal/NormalNC/SignColumn 等，
+-- 這裡把 float、Pmenu、狀態列、blink.cmp、fzf title 的背景也清成透明
+local clear_bg = {
+  "NormalFloat", "FloatBorder", "FloatTitle",
+  "Pmenu", "PmenuKind", "PmenuExtra", "PmenuThumb", "PmenuSbar",
+  "StatusLine", "StatusLineNC", "WinBar", "WinBarNC", "MsgSeparator",
+  "TabLine",
+  "BlinkCmpMenu", "BlinkCmpMenuBorder", "BlinkCmpDoc", "BlinkCmpDocBorder", "BlinkCmpSignatureHelp",
+  "FzfLuaTitle", "FzfLuaPreviewTitle",
+}
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    for _, g in ipairs(clear_bg) do
+      local h = vim.api.nvim_get_hl(0, { name = g })
+      h.bg = nil
+      vim.api.nvim_set_hl(0, g, h)
+    end
+    -- 浮窗邊框／標題跟 fzf popup 一致用 Comment 灰 #565f89
+    -- （只取 fg，唔要 Comment 的 italic）
+    local comment_fg = vim.api.nvim_get_hl(0, { name = "Comment" }).fg
+    for _, g in ipairs({ "FloatBorder", "FloatTitle" }) do
+      local h = vim.api.nvim_get_hl(0, { name = g })
+      h.fg = comment_fg
+      vim.api.nvim_set_hl(0, g, h)
+    end
+  end,
+})
 vim.cmd.colorscheme("tokyonight")
 
 require("nvim-autopairs").setup({})
@@ -88,9 +116,26 @@ require("blink.cmp").setup({
 })
 
 require("fzf-lua").setup({
+  -- fzf 配色取自当前 colorscheme；gutter 用终端默认背景保持透明。
+  -- 注意 [1] = true 要放 defaults 裡，寫頂層會被 setup() 當成 profile 名吃掉。
+  defaults = {
+    fzf_colors = {
+      true,
+      ["border"] = { "fg", "Comment" },
+      ["separator"] = { "fg", "Comment" },
+      ["scrollbar"] = { "fg", "Comment" },
+    },
+  },
+  hls = {
+    normal = "Normal",
+    border = "Comment",
+    preview_normal = "Normal",
+    preview_border = "Comment",
+  },
   winopts = {
     height = 0.85,
     width = 0.85,
+    backdrop = false,
     preview = { layout = "flex" },
   },
 })
