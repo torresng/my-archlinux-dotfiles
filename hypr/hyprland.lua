@@ -99,52 +99,87 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -----------------------
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
+-- hl.config({
+--     general = {
+--         gaps_in  = 5,
+--         gaps_out = 10,
+-- 
+--         border_size = 2,
+-- 
+--         col = {
+--             active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
+--             inactive_border = "rgba(595959aa)",
+--         },
+-- 
+--         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+--         resize_on_border = false,
+-- 
+--         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
+--         allow_tearing = false,
+-- 
+--         layout = "dwindle",
+--     },
+-- 
+--     decoration = {
+--         rounding       = 10,
+--         rounding_power = 2,
+-- 
+--         -- Change transparency of focused and unfocused windows
+--         active_opacity   = 1.0,
+--         inactive_opacity = 1.0,
+-- 
+--         shadow = {
+--             enabled      = true,
+--             range        = 4,
+--             render_power = 3,
+--             color        = 0xee1a1a1a,
+--         },
+-- 
+--         blur = {
+--             enabled   = true,
+--             size      = 3,
+--             passes    = 1,
+--             vibrancy  = 0.1696,
+--         },
+--     },
+-- 
+--     animations = {
+--         enabled = true,
+--     },
+-- })
+
+
+local nord = {
+    nord0  = "2e3440",
+    nord3  = "4c566a",
+    nord7  = "8fbcbb",
+    nord8  = "88c0d0",
+    nord9  = "81a1c1",
+    nord10 = "5e81ac",
+}
+
 hl.config({
     general = {
         gaps_in  = 5,
         gaps_out = 10,
 
         border_size = 2,
-
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            -- Active border: Nord Frost ice-blue gradient
+            active_border = {
+                colors = { "rgba(" .. nord.nord8 .. "ee)", "rgba(" .. nord.nord10 .. "ee)" },
+                angle = 45,
+            },
+            -- Inactive border: low-contrast dark gray-blue
+            inactive_border = "rgba(" .. nord.nord3 .. "aa)",
         },
-
-        -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
-
-        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-        allow_tearing = false,
-
-        layout = "dwindle",
     },
-
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-
-        -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
-
+        rounding = 8,
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            enabled = true,
+            color = "rgba(" .. nord.nord0 .. "ee)",
         },
-
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
-        },
-    },
-
-    animations = {
-        enabled = true,
     },
 })
 
@@ -316,7 +351,7 @@ hl.bind(mainMod .. " + A", function()
     end
 end, { description = "Select All" })
 
--- SUPER + C / SUPER + V -> 對目前視窗送出 Ctrl+C / Ctrl+V
+-- SUPER + C / SUPER + V -> send Ctrl+C / Ctrl+V to the active window
 -- local function sendCtrlKey(key)
 --     hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = key, state = "down" }))
 --     hl.timer(function()
@@ -374,7 +409,7 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- 綁定進行視窗縮放（每次 20px，支援長按連續縮放）
+-- Window resize binds (40px per step, hold to resize continuously)
 hl.bind(mainMod .. " + code:20", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + code:21", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + SHIFT + code:20", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
@@ -383,7 +418,7 @@ hl.bind(mainMod .. " + SHIFT + ALT + code:20", hl.dsp.window.resize({ x = -40, y
 hl.bind(mainMod .. " + SHIFT + ALT + code:21", hl.dsp.window.resize({ x = 40, y = 40, relative = true }), { repeating = true })
 
 
--- 綁定 SUPER + SHIFT + H/J/K/L 交換平鋪視窗位置
+-- SUPER + SHIFT + H/J/K/L swaps tiled window positions
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({direction = "left"}))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({direction = "right"}))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({direction = "up"}))

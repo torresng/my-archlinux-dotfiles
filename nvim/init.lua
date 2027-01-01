@@ -7,6 +7,7 @@ vim.g.maplocalleader = " "
 local opt = vim.opt
 opt.number = true             -- Show line numbers
 opt.relativenumber = true     -- Relative line numbers (for easy jumping)
+opt.cursorline = true
 opt.mouse = ""                -- Disable mouse support
 opt.clipboard = "unnamedplus" -- Sync with system clipboard
 opt.ignorecase = true         -- Case-insensitive search
@@ -23,10 +24,6 @@ opt.tabstop = 4
 -- Basic Keymaps
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "Disable Ex mode / multicursor toggle" })
-
---vim.pack.add{
---  { src = 'https://github.com/neovim/nvim-lspconfig' },
---}
 
 require("config/pack")
 require("config/golang")

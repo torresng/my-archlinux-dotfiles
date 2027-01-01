@@ -1,4 +1,4 @@
--- 1. 外掛安裝/更新後的建置動作
+-- 1. Build steps after plugin install/update
 vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
--- 2. markdown-preview.nvim 的全域設定（在載入前設好）
+-- 2. Global settings for markdown-preview.nvim (set before loading)
 vim.g.mkdp_auto_start = 0
 vim.g.mkdp_auto_close = 1
 vim.g.mkdp_refresh_slow = 0
@@ -44,13 +44,13 @@ vim.g.mkdp_markdown_css = ""
 vim.g.mkdp_highlight_css = ""
 vim.g.mkdp_port = ""
 vim.g.mkdp_page_title = "「${name}」"
-vim.g.mkdp_images_path = "" -- 或 vim.fn.expand("~/.markdown_images")，二選一
+vim.g.mkdp_images_path = "" -- or vim.fn.expand("~/.markdown_images"), pick one
 vim.g.mkdp_filetypes = { "markdown" }
 vim.g.mkdp_theme = "dark"
 vim.g.mkdp_combine_preview = 0
 vim.g.mkdp_combine_preview_auto_refresh = 1
 
--- 3. 宣告所有外掛（依賴放前面）
+-- 3. Declare all plugins (dependencies first)
 vim.pack.add({
   { src = "https://github.com/folke/tokyonight.nvim" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons" },
@@ -62,12 +62,12 @@ vim.pack.add({
   { src = "https://github.com/folke/which-key.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/kdheepak/lazygit.nvim" },
-  -- 若還需要 neoconf / neodev 再取消註解：
+  -- Uncomment if you also need neoconf / neodev:
   -- { src = "https://github.com/folke/neoconf.nvim" },
   -- { src = "https://github.com/folke/neodev.nvim" },
 }, { load = true })
 
--- 4. 各外掛的 setup() 與快捷鍵
+-- 4. setup() and keymaps for each plugin
 require("tokyonight").setup({
   style = "night",
   transparent = true,
@@ -94,11 +94,11 @@ require("fzf-lua").setup({
     preview = { layout = "flex" },
   },
 })
-vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<cr>", { desc = "搜尋檔案 (Find Files)" })
-vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<cr>", { desc = "全域文字搜尋 (Live Grep / rg)" })
-vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "切換已開啟分頁 (Buffers)" })
-vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua help_tags<cr>", { desc = "搜尋 Neovim 說明文件" })
-vim.keymap.set("n", "<leader>fr", "<cmd>FzfLua oldfiles<cr>", { desc = "最近開啟過的檔案" })
+vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<cr>", { desc = "Find Files" })
+vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<cr>", { desc = "Live Grep (rg)" })
+vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "Buffers" })
+vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua help_tags<cr>", { desc = "Neovim Help" })
+vim.keymap.set("n", "<leader>fr", "<cmd>FzfLua oldfiles<cr>", { desc = "Recent Files" })
 
 local ts = require("nvim-treesitter")
 local languages = { "lua", "vim", "vimdoc", "query", "bash", "c", "python" }
