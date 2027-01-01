@@ -62,6 +62,7 @@ vim.pack.add({
   { src = "https://github.com/folke/which-key.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/kdheepak/lazygit.nvim" },
+  { src = "https://github.com/mrcjkb/rustaceanvim" },
   -- Uncomment if you also need neoconf / neodev:
   -- { src = "https://github.com/folke/neoconf.nvim" },
   -- { src = "https://github.com/folke/neodev.nvim" },

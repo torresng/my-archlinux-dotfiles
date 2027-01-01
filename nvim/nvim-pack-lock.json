@@ -34,6 +34,10 @@
       "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
+    "rustaceanvim": {
+      "rev": "87801409845ef176e131896b551c4245ea6b64d4",
+      "src": "https://github.com/mrcjkb/rustaceanvim"
+    },
     "tokyonight.nvim": {
       "rev": "590951094a8f0b422b17c45788500fd719de86aa",
       "src": "https://github.com/folke/tokyonight.nvim"

@@ -27,3 +27,4 @@ vim.keymap.set({ "n", "x" }, "Q", "<Nop>", { desc = "Disable Ex mode / multicurs
 
 require("config/pack")
 require("config/golang")
+require("config/rust")
