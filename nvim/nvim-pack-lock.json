@@ -5,6 +5,10 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "diffbandit.nvim": {
+      "rev": "05f02b13c782eb35d90007797e10046ca9abb968",
+      "src": "https://github.com/CoreyKaylor/diffbandit.nvim"
+    },
     "fzf-lua": {
       "rev": "e1a5b97f89b4f837056ffbca3157eb3f5eacd4bc",
       "src": "https://github.com/ibhagwan/fzf-lua"

@@ -63,6 +63,7 @@ vim.pack.add({
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/kdheepak/lazygit.nvim" },
   { src = "https://github.com/mrcjkb/rustaceanvim" },
+  { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
   -- Uncomment if you also need neoconf / neodev:
   -- { src = "https://github.com/folke/neoconf.nvim" },
   -- { src = "https://github.com/folke/neodev.nvim" },
@@ -73,6 +74,7 @@ require("tokyonight").setup({
   style = "night",
   transparent = true,
 })
+require("diffbandit").setup({})
 
 -- tokyonight 的 transparent 只清 Normal/NormalNC/SignColumn 等，
 -- 這裡把 float、Pmenu、狀態列、blink.cmp、fzf title 的背景也清成透明
